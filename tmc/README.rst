@@ -22,7 +22,8 @@ Modelos principales
 * ``tmc.document``: documento, con período, tipo, temas y resaltados
 * ``tmc.dependence``: unidades organizativas y tipos de documento permitidos
 * ``tmc.document_topic``: clasificación jerárquica por temas
-* ``tmc.classifier``: nomenclador institucional por período
+* ``tmc.classifier``: clasificadores presupuestarios por período (institucional, fuente, finalidad y función, objeto)
+* ``tmc.classifier.item``: códigos y denominaciones oficiales de cada clasificador
 * ``tmc.document_type``: tipos de documento
 * ``tmc.employee``: empleados
 * ``tmc.office``: oficinas

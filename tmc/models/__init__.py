@@ -10,6 +10,7 @@ from . import (
     employee_title,
     highlight,
     classifier,
+    classifier_item,
     office,
     system,
 )

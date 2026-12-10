@@ -32,6 +32,20 @@ class DependenceOrder(models.Model):
         readonly=True,
     )
 
+    in_current_classifier = fields.Boolean(
+        compute="_compute_in_current_classifier", store=True
+    )
+
+    @api.depends(
+        "institutional_classifier_ids.kind", "institutional_classifier_ids.due_date"
+    )
+    def _compute_in_current_classifier(self):
+        for order in self:
+            order.in_current_classifier = any(
+                classifier.kind == "institutional" and not classifier.due_date
+                for classifier in order.institutional_classifier_ids
+            )
+
     # keep codes whitespace-free so equality search and ordering stay reliable
     @api.model_create_multi
     def create(self, vals_list):

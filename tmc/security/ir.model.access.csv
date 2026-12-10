@@ -69,3 +69,6 @@ access_tmc_mass_edit_document_topics_wizard_manager,tmc.mass_edit_document_topic
 access_tmc_mass_edit_document_topics_wizard_user,tmc.mass_edit_document_topics_wizard.user,model_tmc_mass_edit_document_topics_wizard,group_user,1,0,0,0
 access_tmc_mass_edit_document_topics_wizard_read_only,tmc.mass_edit_document_topics_wizard.read_only,model_tmc_mass_edit_document_topics_wizard,group_read_only,1,0,0,0
 access_ir_actions_report_user,ir.actions.report.user,base.model_ir_actions_report,base.group_user,1,0,0,0
+access_tmc_classifier_item_manager,tmc.classifier.item.manager,model_tmc_classifier_item,group_manager,1,1,1,1
+access_tmc_classifier_item_user,tmc.classifier.item.user,model_tmc_classifier_item,group_user,1,0,0,0
+access_tmc_classifier_item_read_only,tmc.classifier.item.read_only,model_tmc_classifier_item,group_read_only,1,0,0,0

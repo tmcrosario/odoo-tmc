@@ -651,22 +651,26 @@ Hierarchical topic/subject categorization system.
 
 #### 5. `tmc.classifier`
 
-Institutional nomenclator for organizing dependencies by period.
+Yearly budget classifier: institutional, funding source, purpose and function, or
+expenditure object.
 
 **Key Fields:**
 
-- `period` - Year of the nomenclator
-- `due_date` - When this nomenclator expires (empty for current)
-- `dependence_order_ids` - Ordered list of dependencies
+- `kind` - Which classifier it is
+- `period` - Year of the classifier
+- `due_date` - When this version expires (empty for current)
+- `item_ids` - Official codes and names (`tmc.classifier.item`)
+- `dependence_order_ids` - Code to dependence mapping (institutional only)
 - `pdf` - Binary field for PDF document
 - `document_id` - Related document
 
 **Key Features:**
 
-- Only one "current" nomenclator (with no due_date) at a time
-- Automatically updates `in_actual_nomenclator` flag on dependencies
+- Only one "current" version (with no due_date) per kind
+- The current institutional version updates `in_actual_nomenclator` on dependencies
+- `tmc.dependence_order.in_current_classifier` filters out historical codes
+- `parse_budget_code(code, period)` returns segments, items and warnings, never raises
 - Period validation (cannot be in the future)
-- Prevents duplicate current nomenclators
 
 #### 6. `tmc.employee`
 

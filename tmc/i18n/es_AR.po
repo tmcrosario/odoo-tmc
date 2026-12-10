@@ -23,6 +23,12 @@ msgstr " (Current)"
 
 #. module: tmc
 #. odoo-python
+#: code:addons/tmc/models/classifier.py:0
+msgid "%(kind)s code %(code)s is not in the %(period)s classifier"
+msgstr "El código %(code)s de %(kind)s no está en el clasificador %(period)s"
+
+#. module: tmc
+#. odoo-python
 #: code:addons/tmc/models/document.py:0
 msgid "'Object' must not exceed 125 characters."
 msgstr "El 'Objeto' no puede superar los 125 caracteres."
@@ -110,6 +116,11 @@ msgid "Before adding a nomenclator you must set due date prior to the current"
 msgstr "Antes de agregar un nomenclador debe fijar una fecha de vencimiento anterior al actual"
 
 #. module: tmc
+#: model:ir.model,name:tmc.model_tmc_classifier
+msgid "Budget Classifier"
+msgstr "Clasificador Presupuestario"
+
+#. module: tmc
 #: model:ir.model,name:tmc.model_tmc_category
 msgid "Category"
 msgstr "Categoría"
@@ -121,9 +132,32 @@ msgid "Child"
 msgstr "Hijo"
 
 #. module: tmc
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier_item__classifier_id
+msgid "Classifier"
+msgstr "Clasificador"
+
+#. module: tmc
+#: model:ir.model,name:tmc.model_tmc_classifier_item
+msgid "Classifier Item"
+msgstr "Ítem de Clasificador"
+
+#. module: tmc
+#: model:ir.actions.act_window,name:tmc.classifier_action_form
+#: model:ir.ui.menu,name:tmc.tmc_menu_institutional_classifiers_nomenclators
+#: model_terms:ir.ui.view,arch_db:tmc.classifier_view_list
+msgid "Classifiers"
+msgstr "Clasificadores"
+
+#. module: tmc
 #: model:ir.model.fields,field_description:tmc.field_tmc_dependence_order__code
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier_item__code
 msgid "Code"
 msgstr "Código"
+
+#. module: tmc
+#: model:ir.model.constraint,message:tmc.constraint_tmc_classifier_item_code_unique
+msgid "Code must be unique within a classifier"
+msgstr "El código debe ser único dentro de un clasificador"
 
 #. module: tmc
 #: model:ir.model.fields,field_description:tmc.field_tmc_document_topic__color
@@ -180,6 +214,7 @@ msgstr "Convenio"
 #: model:ir.model.fields,field_description:tmc.field_tmc_classifier__create_uid
 #: model:ir.model.fields,field_description:tmc.field_tmc_mass_edit_document_topics_wizard__create_uid
 #: model:ir.model.fields,field_description:tmc.field_tmc_system__create_uid
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier_item__create_uid
 msgid "Created by"
 msgstr "Creado por"
 
@@ -207,6 +242,7 @@ msgstr "Creado por"
 #: model:ir.model.fields,field_description:tmc.field_tmc_classifier__create_date
 #: model:ir.model.fields,field_description:tmc.field_tmc_mass_edit_document_topics_wizard__create_date
 #: model:ir.model.fields,field_description:tmc.field_tmc_system__create_date
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier_item__create_date
 msgid "Created on"
 msgstr "Creado en"
 
@@ -364,6 +400,7 @@ msgstr "Cancelar"
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_office__display_name
 #: model:ir.model.fields,field_description:tmc.field_tmc_mass_edit_document_topics_wizard__display_name
 #: model:ir.model.fields,field_description:tmc.field_tmc_system__display_name
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier_item__display_name
 msgid "Display Name"
 msgstr "Mostrar Nombre"
 
@@ -556,14 +593,32 @@ msgid "Entry Date"
 msgstr "Fecha de Entrada"
 
 #. module: tmc
+#. odoo-python
+#: code:addons/tmc/models/classifier.py:0
+msgid "Expected %(expected)s segments, found %(found)s"
+msgstr "Se esperaban %(expected)s segmentos y hay %(found)s"
+
+#. module: tmc
 #: model:ir.model,name:tmc.model_tmc_document_exp
 msgid "Expediente"
 msgstr "Expediente"
 
 #. module: tmc
+#: model:ir.model.fields.selection,name:tmc.selection__tmc_classifier__kind__object
+#: model_terms:ir.ui.view,arch_db:tmc.classifier_view_search
+msgid "Expenditure Object"
+msgstr "Objeto del Gasto"
+
+#. module: tmc
 #: model:ir.model.fields,field_description:tmc.field_tmc_document_topic__first_parent_id
 msgid "First Parent"
 msgstr "Primer Padre"
+
+#. module: tmc
+#: model:ir.model.fields.selection,name:tmc.selection__tmc_classifier__kind__source
+#: model_terms:ir.ui.view,arch_db:tmc.classifier_view_search
+msgid "Funding Source"
+msgstr "Fuente de Financiamiento"
 
 #. module: tmc
 #: model:res.groups.privilege,name:tmc.res_groups_privilege_tmc
@@ -686,6 +741,7 @@ msgstr "Hipódromo Rosario (HIP)"
 #: model:ir.model.fields,field_description:tmc.field_tmc_classifier__id
 #: model:ir.model.fields,field_description:tmc.field_tmc_mass_edit_document_topics_wizard__id
 #: model:ir.model.fields,field_description:tmc.field_tmc_system__id
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier_item__id
 msgid "ID"
 msgstr "ID"
 
@@ -731,7 +787,17 @@ msgid "In Actual Nomenclator"
 msgstr "En Nomenclador Actual"
 
 #. module: tmc
-#: model:ir.model,name:tmc.model_tmc_classifier
+#: model:ir.model.fields,field_description:tmc.field_tmc_dependence_order__in_current_classifier
+msgid "In Current Classifier"
+msgstr "En el Clasificador Vigente"
+
+#. module: tmc
+#: model:ir.model.fields.selection,name:tmc.selection__tmc_classifier__kind__institutional
+#: model_terms:ir.ui.view,arch_db:tmc.classifier_view_search
+msgid "Institutional"
+msgstr "Institucional"
+
+#. module: tmc
 #: model:ir.model.fields,field_description:tmc.field_tmc_dependence_order__institutional_classifier_ids
 msgid "Institutional Classifier"
 msgstr "Clasificador Institucional"
@@ -753,6 +819,12 @@ msgstr "Nº de Interno"
 
 #. module: tmc
 #. odoo-python
+#: code:addons/tmc/models/classifier.py:0
+msgid "Invalid budget code"
+msgstr "Partida presupuestaria inválida"
+
+#. module: tmc
+#. odoo-python
 #: code:addons/tmc/models/document.py:0
 msgid "Invalid number"
 msgstr "Número inválido"
@@ -765,6 +837,16 @@ msgid "Invalid period"
 msgstr "Período inválido"
 
 #. module: tmc
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier__item_ids
+msgid "Item"
+msgstr "Ítem"
+
+#. module: tmc
+#: model_terms:ir.ui.view,arch_db:tmc.classifier_view_form
+msgid "Items"
+msgstr "Ítems"
+
+#. module: tmc
 #: model:ir.ui.menu,name:tmc.tmc_menu_dependence_documents_gab
 msgid "Jefatura de Gabinete"
 msgstr "Jefatura de Gabinete"
@@ -773,6 +855,12 @@ msgstr "Jefatura de Gabinete"
 #: model:ir.actions.act_window,name:tmc.document_action_form_gab
 msgid "Jefatura de Gabinete (GAB)"
 msgstr "Jefatura de Gabinete (GAB)"
+
+#. module: tmc
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier__kind
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier_item__kind
+msgid "Kind"
+msgstr "Tipo"
 
 #. module: tmc
 #: model:ir.model.fields,field_description:tmc.field_tmc_category__write_uid
@@ -798,6 +886,7 @@ msgstr "Jefatura de Gabinete (GAB)"
 #: model:ir.model.fields,field_description:tmc.field_tmc_classifier__write_uid
 #: model:ir.model.fields,field_description:tmc.field_tmc_mass_edit_document_topics_wizard__write_uid
 #: model:ir.model.fields,field_description:tmc.field_tmc_system__write_uid
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier_item__write_uid
 msgid "Last Updated by"
 msgstr "Última actualización realizada por"
 
@@ -825,6 +914,7 @@ msgstr "Última actualización realizada por"
 #: model:ir.model.fields,field_description:tmc.field_tmc_classifier__write_date
 #: model:ir.model.fields,field_description:tmc.field_tmc_mass_edit_document_topics_wizard__write_date
 #: model:ir.model.fields,field_description:tmc.field_tmc_system__write_date
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier_item__write_date
 msgid "Last Updated on"
 msgstr "Última actualización el"
 
@@ -835,6 +925,7 @@ msgstr "Legajo"
 
 #. module: tmc
 #: model:ir.model.fields,field_description:tmc.field_tmc_highlight__level
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier_item__level
 msgid "Level"
 msgstr "Nivel"
 
@@ -935,8 +1026,15 @@ msgstr "Movilidad"
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_office__name
 #: model:ir.model.fields,field_description:tmc.field_tmc_classifier__display_name
 #: model:ir.model.fields,field_description:tmc.field_tmc_system__name
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier_item__name
 msgid "Name"
 msgstr "Nombre"
+
+#. module: tmc
+#. odoo-python
+#: code:addons/tmc/models/classifier.py:0
+msgid "No %(kind)s classifier loaded for %(period)s"
+msgstr "No hay clasificador de %(kind)s cargado para %(period)s"
 
 #. module: tmc
 #: model_terms:ir.actions.act_window,help:tmc.document_action_form_amb
@@ -983,13 +1081,6 @@ msgstr "No hay documentos para mostrar."
 #: model_terms:ir.ui.view,arch_db:tmc.dependence_view_search
 msgid "Nomenclador Actual"
 msgstr "Nomenclador Actual"
-
-#. module: tmc
-#: model:ir.actions.act_window,name:tmc.classifier_action_form
-#: model:ir.ui.menu,name:tmc.tmc_menu_institutional_classifiers_nomenclators
-#: model_terms:ir.ui.view,arch_db:tmc.classifier_view_list
-msgid "Nomenclators"
-msgstr "Nomencladores"
 
 #. module: tmc
 #: model:ir.model.fields,field_description:tmc.field_tmc_document__number
@@ -1049,6 +1140,7 @@ msgstr "Ordenanza"
 
 #. module: tmc
 #: model:ir.model.fields,field_description:tmc.field_tmc_dependence_order__parent_id
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier_item__parent_id
 msgid "Parent"
 msgstr "Principal"
 
@@ -1069,6 +1161,7 @@ msgstr "PDF"
 #: model:ir.model.fields,field_description:tmc.field_tmc_document_ord__period
 #: model:ir.model.fields,field_description:tmc.field_tmc_document_res__period
 #: model:ir.model.fields,field_description:tmc.field_tmc_classifier__period
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier_item__period
 msgid "Period"
 msgstr "Período"
 
@@ -1113,6 +1206,12 @@ msgstr "Producción, Empleo e Innovación"
 #: model:ir.ui.menu,name:tmc.tmc_menu_dependence_documents_prom
 msgid "Promoción Social"
 msgstr "Promoción Social"
+
+#. module: tmc
+#: model:ir.model.fields.selection,name:tmc.selection__tmc_classifier__kind__function
+#: model_terms:ir.ui.view,arch_db:tmc.classifier_view_search
+msgid "Purpose and Function"
+msgstr "Finalidad y Función"
 
 #. module: tmc
 #: model:res.groups,name:tmc.group_read_only
@@ -1408,6 +1507,12 @@ msgid "Terminal de Ómnibus (TER)"
 msgstr "Terminal de Ómnibus (TER)"
 
 #. module: tmc
+#: model:ir.model.constraint,message:tmc.constraint_tmc_classifier_version_unique
+msgid ""
+"There is already a classifier of this type for that period and due date"
+msgstr "Ya existe un clasificador de este tipo para ese período y vencimiento"
+
+#. module: tmc
 #. odoo-python
 #: code:addons/tmc/models/classifier.py:0
 msgid "There is already a more recent nomenclator"
@@ -1463,6 +1568,11 @@ msgstr "Tribunal de Cuentas (TMC)"
 #: model:ir.ui.menu,name:tmc.tmc_menu_dependence_documents_tur
 msgid "Turismo"
 msgstr "Turismo"
+
+#. module: tmc
+#: model_terms:ir.ui.view,arch_db:tmc.classifier_view_search
+msgid "Type"
+msgstr "Tipo"
 
 #. module: tmc
 #: model_terms:ir.ui.view,arch_db:tmc.dependence_order_view_search

@@ -10,7 +10,7 @@
 
     <menuitem
         id="tmc_menu_institutional_classifiers_nomenclators"
-        name="Nomenclators"
+        name="Classifiers"
         parent="act_adm_config_menu"
         sequence="15"
         action="classifier_action_form"

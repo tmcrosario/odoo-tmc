@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="classifier_action_form" model="ir.actions.act_window">
-        <field name="name">Nomenclators</field>
+        <field name="name">Classifiers</field>
         <field name="res_model">tmc.classifier</field>
         <field name="view_mode">list,form</field>
     </record>
@@ -17,6 +17,7 @@
                     </h2>
                     <group>
                         <group>
+                            <field name="kind" />
                             <field name="period" />
                             <field name="due_date" options="{'numeric': True}" />
                             <field name="document_id" />
@@ -26,8 +27,20 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="Dependences">
+                        <page string="Dependences" invisible="kind != 'institutional'">
                             <field name="dependence_order_ids" />
+                        </page>
+                        <page string="Items">
+                            <field name="item_ids">
+                                <list editable="bottom">
+                                    <field name="code" />
+                                    <field name="name" />
+                                    <field
+                                        name="parent_id"
+                                        domain="[('classifier_id', '=', parent.id)]"
+                                    />
+                                </list>
+                            </field>
                         </page>
                     </notebook>
                 </sheet>
@@ -41,6 +54,32 @@
         <field name="arch" type="xml">
             <search>
                 <field name="period" />
+                <filter
+                    name="filter_institutional"
+                    string="Institutional"
+                    domain="[('kind', '=', 'institutional')]"
+                />
+                <filter
+                    name="filter_source"
+                    string="Funding Source"
+                    domain="[('kind', '=', 'source')]"
+                />
+                <filter
+                    name="filter_function"
+                    string="Purpose and Function"
+                    domain="[('kind', '=', 'function')]"
+                />
+                <filter
+                    name="filter_object"
+                    string="Expenditure Object"
+                    domain="[('kind', '=', 'object')]"
+                />
+                <separator />
+                <filter
+                    name="group_by_kind"
+                    string="Type"
+                    context="{'group_by': 'kind'}"
+                />
             </search>
         </field>
     </record>
@@ -49,8 +88,9 @@
         <field name="name">tmc.classifier.view.list</field>
         <field name="model">tmc.classifier</field>
         <field name="arch" type="xml">
-            <list string="Nomenclators">
+            <list string="Classifiers">
                 <field name="display_name" />
+                <field name="kind" />
                 <field name="due_date" options="{'numeric': True}" />
             </list>
         </field>
