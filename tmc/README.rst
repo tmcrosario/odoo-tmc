@@ -22,7 +22,7 @@ Modelos principales
 * ``tmc.document``: documento, con período, tipo, temas y resaltados
 * ``tmc.dependence``: unidades organizativas y tipos de documento permitidos
 * ``tmc.document_topic``: clasificación jerárquica por temas
-* ``tmc.institutional_classifier``: nomenclador institucional por período
+* ``tmc.classifier``: nomenclador institucional por período
 * ``tmc.document_type``: tipos de documento
 * ``tmc.employee``: empleados
 * ``tmc.office``: oficinas

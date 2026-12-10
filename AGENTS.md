@@ -348,7 +348,7 @@ topic_counts = self.env['tmc.document'].read_group(
 ```python
 from odoo.exceptions import UserError, ValidationError
 
-# From tmc.institutional_classifier
+# From tmc.classifier
 if year > datetime.today():
     raise UserError(_('Invalid period'))
 
@@ -649,7 +649,7 @@ Hierarchical topic/subject categorization system.
 - Main topics (no parent) and secondary topics (with parent)
 - Used for categorizing documents
 
-#### 5. `tmc.institutional_classifier`
+#### 5. `tmc.classifier`
 
 Institutional nomenclator for organizing dependencies by period.
 

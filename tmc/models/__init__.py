@@ -9,7 +9,7 @@ from . import (
     employee_job,
     employee_title,
     highlight,
-    institutional_classifier,
+    classifier,
     office,
     system,
 )

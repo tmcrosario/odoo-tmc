@@ -25,10 +25,10 @@ class DependenceOrder(models.Model):
     )
 
     institutional_classifier_ids = fields.Many2many(
-        comodel_name="tmc.institutional_classifier",
+        comodel_name="tmc.classifier",
         relation="institutional_classifier_dependence_order_rel",
         column1="dependence_order_id",
-        column2="institutional_classifier_id",
+        column2="classifier_id",
         readonly=True,
     )
 

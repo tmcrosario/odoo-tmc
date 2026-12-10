@@ -17,7 +17,7 @@ msgstr ""
 
 #. module: tmc
 #. odoo-python
-#: code:addons/tmc/models/institutional_classifier.py:0
+#: code:addons/tmc/models/classifier.py:0
 msgid " (Current)"
 msgstr " (Current)"
 
@@ -105,7 +105,7 @@ msgstr "Sucursal Bancaria"
 
 #. module: tmc
 #. odoo-python
-#: code:addons/tmc/models/institutional_classifier.py:0
+#: code:addons/tmc/models/classifier.py:0
 msgid "Before adding a nomenclator you must set due date prior to the current"
 msgstr "Antes de agregar un nomenclador debe fijar una fecha de vencimiento anterior al actual"
 
@@ -177,7 +177,7 @@ msgstr "Convenio"
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee_job__create_uid
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee_title__create_uid
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_office__create_uid
-#: model:ir.model.fields,field_description:tmc.field_tmc_institutional_classifier__create_uid
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier__create_uid
 #: model:ir.model.fields,field_description:tmc.field_tmc_mass_edit_document_topics_wizard__create_uid
 #: model:ir.model.fields,field_description:tmc.field_tmc_system__create_uid
 msgid "Created by"
@@ -204,7 +204,7 @@ msgstr "Creado por"
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee_job__create_date
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee_title__create_date
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_office__create_date
-#: model:ir.model.fields,field_description:tmc.field_tmc_institutional_classifier__create_date
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier__create_date
 #: model:ir.model.fields,field_description:tmc.field_tmc_mass_edit_document_topics_wizard__create_date
 #: model:ir.model.fields,field_description:tmc.field_tmc_system__create_date
 msgid "Created on"
@@ -276,7 +276,7 @@ msgstr "Dependencia"
 
 #. module: tmc
 #: model:ir.model,name:tmc.model_tmc_dependence_order
-#: model:ir.model.fields,field_description:tmc.field_tmc_institutional_classifier__dependence_order_ids
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier__dependence_order_ids
 msgid "Dependence Order"
 msgstr "Dependencias"
 
@@ -297,7 +297,7 @@ msgstr "El nombre de la dependencia debe ser única"
 #: model:ir.ui.menu,name:tmc.tmc_menu_dependences
 #: model_terms:ir.ui.view,arch_db:tmc.dependence_view_list
 #: model_terms:ir.ui.view,arch_db:tmc.document_topic_view_form
-#: model_terms:ir.ui.view,arch_db:tmc.institutional_classifier_view_form
+#: model_terms:ir.ui.view,arch_db:tmc.classifier_view_form
 msgid "Dependences"
 msgstr "Dependencias"
 
@@ -376,7 +376,7 @@ msgstr "Nº de Legajo"
 #: model:ir.model,name:tmc.model_tmc_document
 #: model:ir.model.fields,field_description:tmc.field_tmc_document_topic__document_ids
 #: model:ir.model.fields,field_description:tmc.field_tmc_highlight__document_id
-#: model:ir.model.fields,field_description:tmc.field_tmc_institutional_classifier__document_id
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier__document_id
 msgid "Document"
 msgstr "Documento"
 
@@ -482,7 +482,7 @@ msgid "Documents"
 msgstr "Documentos"
 
 #. module: tmc
-#: model:ir.model.fields,field_description:tmc.field_tmc_institutional_classifier__due_date
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier__due_date
 msgid "Due Date"
 msgstr "Fecha Hasta"
 
@@ -683,7 +683,7 @@ msgstr "Hipódromo Rosario (HIP)"
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee_job__id
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee_title__id
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_office__id
-#: model:ir.model.fields,field_description:tmc.field_tmc_institutional_classifier__id
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier__id
 #: model:ir.model.fields,field_description:tmc.field_tmc_mass_edit_document_topics_wizard__id
 #: model:ir.model.fields,field_description:tmc.field_tmc_system__id
 msgid "ID"
@@ -731,7 +731,7 @@ msgid "In Actual Nomenclator"
 msgstr "En Nomenclador Actual"
 
 #. module: tmc
-#: model:ir.model,name:tmc.model_tmc_institutional_classifier
+#: model:ir.model,name:tmc.model_tmc_classifier
 #: model:ir.model.fields,field_description:tmc.field_tmc_dependence_order__institutional_classifier_ids
 msgid "Institutional Classifier"
 msgstr "Clasificador Institucional"
@@ -760,7 +760,7 @@ msgstr "Número inválido"
 #. module: tmc
 #. odoo-python
 #: code:addons/tmc/models/document.py:0
-#: code:addons/tmc/models/institutional_classifier.py:0
+#: code:addons/tmc/models/classifier.py:0
 msgid "Invalid period"
 msgstr "Período inválido"
 
@@ -795,7 +795,7 @@ msgstr "Jefatura de Gabinete (GAB)"
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee_job__write_uid
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee_title__write_uid
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_office__write_uid
-#: model:ir.model.fields,field_description:tmc.field_tmc_institutional_classifier__write_uid
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier__write_uid
 #: model:ir.model.fields,field_description:tmc.field_tmc_mass_edit_document_topics_wizard__write_uid
 #: model:ir.model.fields,field_description:tmc.field_tmc_system__write_uid
 msgid "Last Updated by"
@@ -822,7 +822,7 @@ msgstr "Última actualización realizada por"
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee_job__write_date
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee_title__write_date
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_office__write_date
-#: model:ir.model.fields,field_description:tmc.field_tmc_institutional_classifier__write_date
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier__write_date
 #: model:ir.model.fields,field_description:tmc.field_tmc_mass_edit_document_topics_wizard__write_date
 #: model:ir.model.fields,field_description:tmc.field_tmc_system__write_date
 msgid "Last Updated on"
@@ -933,7 +933,7 @@ msgstr "Movilidad"
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee_job__name
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee_title__name
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_office__name
-#: model:ir.model.fields,field_description:tmc.field_tmc_institutional_classifier__display_name
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier__display_name
 #: model:ir.model.fields,field_description:tmc.field_tmc_system__name
 msgid "Name"
 msgstr "Nombre"
@@ -985,9 +985,9 @@ msgid "Nomenclador Actual"
 msgstr "Nomenclador Actual"
 
 #. module: tmc
-#: model:ir.actions.act_window,name:tmc.institutional_classifier_action_form
+#: model:ir.actions.act_window,name:tmc.classifier_action_form
 #: model:ir.ui.menu,name:tmc.tmc_menu_institutional_classifiers_nomenclators
-#: model_terms:ir.ui.view,arch_db:tmc.institutional_classifier_view_list
+#: model_terms:ir.ui.view,arch_db:tmc.classifier_view_list
 msgid "Nomenclators"
 msgstr "Nomencladores"
 
@@ -1053,7 +1053,7 @@ msgid "Parent"
 msgstr "Principal"
 
 #. module: tmc
-#: model:ir.model.fields,field_description:tmc.field_tmc_institutional_classifier__pdf
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier__pdf
 msgid "Pdf"
 msgstr "PDF"
 
@@ -1068,7 +1068,7 @@ msgstr "PDF"
 #: model:ir.model.fields,field_description:tmc.field_tmc_document_leg__period
 #: model:ir.model.fields,field_description:tmc.field_tmc_document_ord__period
 #: model:ir.model.fields,field_description:tmc.field_tmc_document_res__period
-#: model:ir.model.fields,field_description:tmc.field_tmc_institutional_classifier__period
+#: model:ir.model.fields,field_description:tmc.field_tmc_classifier__period
 msgid "Period"
 msgstr "Período"
 
@@ -1409,7 +1409,7 @@ msgstr "Terminal de Ómnibus (TER)"
 
 #. module: tmc
 #. odoo-python
-#: code:addons/tmc/models/institutional_classifier.py:0
+#: code:addons/tmc/models/classifier.py:0
 msgid "There is already a more recent nomenclator"
 msgstr "Ya existe un nomenclador más reciente"
 

@@ -4,8 +4,8 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
-class InstitutionalClassifier(models.Model):
-    _name = "tmc.institutional_classifier"
+class Classifier(models.Model):
+    _name = "tmc.classifier"
     _description = "Institutional Classifier"
     _rec_name = "period"
     _order = "period desc, due_date desc"
@@ -26,7 +26,7 @@ class InstitutionalClassifier(models.Model):
     dependence_order_ids = fields.Many2many(
         comodel_name="tmc.dependence_order",
         relation="institutional_classifier_dependence_order_rel",
-        column1="institutional_classifier_id",
+        column1="classifier_id",
         column2="dependence_order_id",
     )
 
@@ -48,7 +48,7 @@ class InstitutionalClassifier(models.Model):
     def create(self, vals_list):
         for values in vals_list:
             year = datetime.strptime(str(values["period"]), "%Y")
-            current_nomenclator = self.env["tmc.institutional_classifier"].search(
+            current_nomenclator = self.env["tmc.classifier"].search(
                 [("due_date", "=", False)]
             )
             if year > datetime.today():
@@ -57,7 +57,7 @@ class InstitutionalClassifier(models.Model):
                 # Full scan intended: find the newest classifier by period
                 # pylint: disable=no-search-all
                 newest = (
-                    self.env["tmc.institutional_classifier"]
+                    self.env["tmc.classifier"]
                     .search([])
                     .sorted(key=lambda r: r.period, reverse=True)
                 )
@@ -67,7 +67,7 @@ class InstitutionalClassifier(models.Model):
                             raise UserError(
                                 self.env._("There is already a more recent nomenclator")
                             )
-                        if self.env["tmc.institutional_classifier"].search(
+                        if self.env["tmc.classifier"].search(
                             [
                                 ("period", "=", values["period"]),
                                 ("due_date", "=", False),
