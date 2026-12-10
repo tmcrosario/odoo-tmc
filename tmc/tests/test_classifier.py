@@ -69,9 +69,10 @@ class TestClassifier(TransactionCase):
             self.assertTrue(all(result["items"].values()))
 
     def test_object_only(self):
-        result = self._parse("2.1.0.0")
-        self.assertEqual(result["warnings"], [])
-        self.assertEqual(list(result["segments"]), ["object"])
+        for code in ("2.1.0.0", "02.01.00"):
+            result = self._parse(code)
+            self.assertEqual(result["warnings"], [])
+            self.assertEqual(result["segments"], {"object": "02.01.00.00"})
 
     def test_not_a_code(self):
         result = self._parse("abc")

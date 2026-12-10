@@ -133,7 +133,9 @@ class Classifier(models.Model):
             return result
         if len(parts) == BUDGET_CODE_LENGTH:
             slices = BUDGET_CODE_SEGMENTS
-        elif len(parts) == 4:
+        elif len(parts) in (3, 4):
+            # Some offices write only the object, without its trailing zeros
+            parts += ["0"] * (4 - len(parts))
             slices = {"object": slice(0, 4)}
         else:
             result["warnings"].append(
