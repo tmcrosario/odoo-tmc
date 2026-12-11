@@ -21,7 +21,9 @@ class Dependence(models.Model):
 
     system_ids = fields.Many2many(comodel_name="tmc.system")
 
-    in_actual_nomenclator = fields.Boolean()
+    in_current_classifier = fields.Boolean()
+
+    added_to_classifier = fields.Boolean(string="Added to Classifier")
 
     @api.depends("document_topic_ids")
     def _compute_document_topic_names(self):
@@ -35,7 +37,7 @@ class Dependence(models.Model):
         if not domain:
             domain = []
         if self.env.context.get("search_default_filter_actual_nomenclator"):
-            domain.extend([("in_actual_nomenclator", "=", True)])
+            domain.extend([("in_current_classifier", "=", True)])
         return super().name_search(
             name=name, domain=domain, operator=operator, limit=limit
         )

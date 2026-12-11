@@ -113,6 +113,6 @@ class TestClassifier(TransactionCase):
         self.assertFalse(order.in_current_classifier)
         classifier.write({"dependence_order_ids": [fields.Command.link(order.id)]})
         self.assertTrue(order.in_current_classifier)
-        self.assertTrue(dependence.in_actual_nomenclator)
+        self.assertTrue(dependence.in_current_classifier)
         classifier.due_date = fields.Date.today()
         self.assertFalse(order.in_current_classifier)

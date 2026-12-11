@@ -7,7 +7,8 @@
             <list string="Dependences">
                 <field name="name" />
                 <field name="abbreviation" />
-                <field name="in_actual_nomenclator" />
+                <field name="in_current_classifier" />
+                <field name="added_to_classifier" optional="show" />
             </list>
         </field>
     </record>
@@ -36,7 +37,8 @@
                         <group>
                             <field name="name" class="oe_edit_only" />
                             <field name="abbreviation" />
-                            <field name="in_actual_nomenclator" />
+                            <field name="in_current_classifier" />
+                            <field name="added_to_classifier" />
                         </group>
                     </group>
                     <notebook>
@@ -63,9 +65,14 @@
                 <field name="name" />
                 <field name="abbreviation" />
                 <filter
-                    string="Nomenclador Actual"
+                    string="Clasificador Vigente"
                     name="filter_actual_nomenclator"
-                    domain="[('in_actual_nomenclator', '=', True)]"
+                    domain="[('in_current_classifier', '=', True)]"
+                />
+                <filter
+                    string="Added to Classifier"
+                    name="filter_added_to_classifier"
+                    domain="[('added_to_classifier', '=', True)]"
                 />
                 <filter
                     string="Dependencias con Temas"

@@ -90,7 +90,7 @@ class Classifier(models.Model):
                     if not values["due_date"]:
                         if newest and values["period"] < newest[0].period:
                             raise UserError(
-                                self.env._("There is already a more recent nomenclator")
+                                self.env._("There is already a more recent classifier")
                             )
                         if self.env["tmc.classifier"].search(
                             [
@@ -101,7 +101,7 @@ class Classifier(models.Model):
                         ):
                             raise UserError(
                                 self.env._(
-                                    "Before adding a nomenclator you must set due date prior to the current"
+                                    "Before adding a classifier you must set due date prior to the current"
                                 )
                             )
         return super().create(vals_list)
@@ -115,10 +115,10 @@ class Classifier(models.Model):
                     # Full scan intended: reset the flag on every dependence
                     # pylint: disable=no-search-all
                     self.env["tmc.dependence"].search([]).write(
-                        {"in_actual_nomenclator": False}
+                        {"in_current_classifier": False}
                     )
                     for dep_order in record.dependence_order_ids:
-                        dep_order.dependence_id.in_actual_nomenclator = True
+                        dep_order.dependence_id.in_current_classifier = True
                     break
 
         return result

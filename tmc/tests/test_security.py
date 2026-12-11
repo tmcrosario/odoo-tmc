@@ -67,6 +67,19 @@ class TestTmcSecurity(common.TransactionCase):
         self.assertEqual(employee.with_user(personal).bank_account_number, "1-23")
         self.assertEqual(employee.with_user(personal).bank_branch, 20)
 
+    def test_only_manager_sets_added_to_classifier(self):
+        dependence = self.env["tmc.dependence"].create({"name": "Test dependence"})
+        user = common.new_test_user(
+            self.env, login="tmc_nom_user", groups="tmc.group_user"
+        )
+        manager = common.new_test_user(
+            self.env, login="tmc_nom_manager", groups="tmc.group_manager"
+        )
+        with self.assertRaises(AccessError):
+            dependence.with_user(user).added_to_classifier = True
+        dependence.with_user(manager).added_to_classifier = True
+        self.assertTrue(dependence.added_to_classifier)
+
     # Wizards call report_action() as the user, which reads the report record
     def test_internal_user_can_launch_report_action(self):
         user = common.new_test_user(

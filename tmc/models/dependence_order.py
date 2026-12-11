@@ -12,9 +12,7 @@ class DependenceOrder(models.Model):
 
     dependence_id = fields.Many2one(comodel_name="tmc.dependence", required=True)
 
-    in_actual_nomenclator = fields.Boolean(
-        related="dependence_id.in_actual_nomenclator"
-    )
+    added_to_classifier = fields.Boolean(related="dependence_id.added_to_classifier")
 
     abbreviation = fields.Char(related="dependence_id.abbreviation", readonly=True)
 

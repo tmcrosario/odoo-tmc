@@ -64,8 +64,8 @@ msgstr "Activo"
 #. module: tmc
 #: model:ir.ui.menu,name:tmc.tmc_menu_actual_nomenclator
 #: model:ir.ui.menu,name:tmc.tmc_menu_dependence_order
-msgid "Actual Nomenclator"
-msgstr "Nomenclador Actual"
+msgid "Current Classifier"
+msgstr "Clasificador Vigente"
 
 #. module: tmc
 #. odoo-python
@@ -73,6 +73,13 @@ msgstr "Nomenclador Actual"
 #: model:ir.actions.server,name:tmc.add_document_topics_action_server
 msgid "Add Document Topics"
 msgstr "Agregar Temas de Documento"
+
+#. module: tmc
+#: model:ir.model.fields,field_description:tmc.field_tmc_dependence__added_to_classifier
+#: model:ir.model.fields,field_description:tmc.field_tmc_dependence_order__added_to_classifier
+#: model_terms:ir.ui.view,arch_db:tmc.dependence_view_search
+msgid "Added to Classifier"
+msgstr "Agregada al Clasificador"
 
 #. module: tmc
 #: model_terms:ir.ui.view,arch_db:tmc.hr_employee_view_form
@@ -112,8 +119,8 @@ msgstr "Sucursal Bancaria"
 #. module: tmc
 #. odoo-python
 #: code:addons/tmc/models/classifier.py:0
-msgid "Before adding a nomenclator you must set due date prior to the current"
-msgstr "Antes de agregar un nomenclador debe fijar una fecha de vencimiento anterior al actual"
+msgid "Before adding a classifier you must set due date prior to the current"
+msgstr "Antes de agregar un clasificador debe fijar una fecha de vencimiento anterior al actual"
 
 #. module: tmc
 #: model:ir.model,name:tmc.model_tmc_classifier
@@ -339,7 +346,7 @@ msgstr "Dependencias"
 
 #. module: tmc
 #: model:ir.actions.act_window,name:tmc.dependence_order_action_form
-msgid "Dependences in Actual Nomenclator"
+msgid "Dependences in Current Classifier"
 msgstr "Dependencias"
 
 #. module: tmc
@@ -781,12 +788,7 @@ msgid "Importante"
 msgstr "Importante"
 
 #. module: tmc
-#: model:ir.model.fields,field_description:tmc.field_tmc_dependence__in_actual_nomenclator
-#: model:ir.model.fields,field_description:tmc.field_tmc_dependence_order__in_actual_nomenclator
-msgid "In Actual Nomenclator"
-msgstr "En Nomenclador Actual"
-
-#. module: tmc
+#: model:ir.model.fields,field_description:tmc.field_tmc_dependence__in_current_classifier
 #: model:ir.model.fields,field_description:tmc.field_tmc_dependence_order__in_current_classifier
 msgid "In Current Classifier"
 msgstr "En el Clasificador Vigente"
@@ -1079,8 +1081,8 @@ msgstr "No hay documentos para mostrar."
 #. module: tmc
 #: model_terms:ir.ui.view,arch_db:tmc.dependence_order_view_search
 #: model_terms:ir.ui.view,arch_db:tmc.dependence_view_search
-msgid "Nomenclador Actual"
-msgstr "Nomenclador Actual"
+msgid "Clasificador Vigente"
+msgstr "Clasificador Vigente"
 
 #. module: tmc
 #: model:ir.model.fields,field_description:tmc.field_tmc_document__number
@@ -1189,8 +1191,8 @@ msgstr "Posición"
 
 #. module: tmc
 #: model:ir.ui.menu,name:tmc.tmc_menu_previous_nomenclator
-msgid "Previous Nomenclators"
-msgstr "Nomencladores Anteriores"
+msgid "Previous Classifiers"
+msgstr "Clasificadores Anteriores"
 
 #. module: tmc
 #: model:ir.ui.menu,name:tmc.tmc_menu_dependence_documents_prod
@@ -1515,8 +1517,8 @@ msgstr "Ya existe un clasificador de este tipo para ese período y vencimiento"
 #. module: tmc
 #. odoo-python
 #: code:addons/tmc/models/classifier.py:0
-msgid "There is already a more recent nomenclator"
-msgstr "Ya existe un nomenclador más reciente"
+msgid "There is already a more recent classifier"
+msgstr "Ya existe un clasificador más reciente"
 
 #. module: tmc
 #: model_terms:ir.ui.view,arch_db:tmc.view_mass_edit_document_topics_form

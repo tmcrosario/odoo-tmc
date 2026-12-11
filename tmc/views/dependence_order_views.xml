@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="dependence_order_action_form" model="ir.actions.act_window">
-        <field name="name">Dependences in Actual Nomenclator</field>
+        <field name="name">Dependences in Current Classifier</field>
         <field name="res_model">tmc.dependence_order</field>
         <field name="view_mode">list,form</field>
         <field name="context">
@@ -56,9 +56,9 @@
                     context="{'group_by': 'parent_id'}"
                 />
                 <filter
-                    string="Nomenclador Actual"
+                    string="Clasificador Vigente"
                     name="filter_actual_nomenclator"
-                    domain="[('in_actual_nomenclator', '=', True)]"
+                    domain="[('in_current_classifier', '=', True)]"
                 />
             </search>
         </field>
@@ -71,7 +71,9 @@
             <list
                 string="Dependence Orders"
                 decoration-bf="parent_name in [u'ADMINISTRACIÓN CENTRAL', u'ORGANISMOS DESCENTRALIZADOS', u'INSTITUCIONES DE SEGURIDAD SOCIAL', u'EMPRESAS, SOCIEDADES Y OTROS ENTES DEL ESTADO', False]"
+                decoration-muted="added_to_classifier"
             >
+                <field name="added_to_classifier" column_invisible="1" />
                 <field name="code" />
                 <field name="name" />
                 <field name="abbreviation" />

@@ -2,7 +2,7 @@
 <odoo>
     <menuitem
         id="tmc_menu_dependence_order"
-        name="Actual Nomenclator"
+        name="Current Classifier"
         parent="tmc_others_menu"
         sequence="10"
         action="dependence_order_action_form"

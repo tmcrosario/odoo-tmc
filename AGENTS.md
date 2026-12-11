@@ -615,14 +615,16 @@ Organizational units or dependencies within the municipality.
 - `document_type_ids` - Allowed document types for this dependence
 - `document_topic_ids` - Available topics for this dependence
 - `system_ids` - Related systems
-- `in_actual_nomenclator` - Whether this dependence is in the current institutional
+- `in_current_classifier` - Whether this dependence is in the current institutional
   classifier
+- `added_to_classifier` - Manual flag for internal or external dependences that are not
+  in the official classifier (only GD Manager can edit it)
 
 **Key Features:**
 
 - Unique name constraint
 - Configurable document types and topics per dependence
-- Integration with institutional nomenclator system
+- Integration with the institutional classifier
 
 #### 3. `tmc.document_type`
 
@@ -667,7 +669,7 @@ expenditure object.
 **Key Features:**
 
 - Only one "current" version (with no due_date) per kind
-- The current institutional version updates `in_actual_nomenclator` on dependencies
+- The current institutional version updates `in_current_classifier` on dependencies
 - `tmc.dependence_order.in_current_classifier` filters out historical codes
 - `parse_budget_code(code, period)` returns segments, items and warnings, never raises
 - Period validation (cannot be in the future)
