@@ -9,7 +9,7 @@
     />
 
     <menuitem
-        id="tmc_menu_institutional_classifiers_nomenclators"
+        id="tmc_menu_classifier"
         name="Classifiers"
         parent="act_adm_config_menu"
         sequence="15"

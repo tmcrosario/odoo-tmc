@@ -16,7 +16,7 @@ Sistema de gestión documental del Tribunal Municipal de Cuentas de Rosario.
 - Seguimiento de documentos por período.
 - Clasificación jerárquica por temas.
 - Gestión de dependencias municipales.
-- Clasificador institucional (nomenclador).
+- Clasificador institucional.
 - Resaltados y priorización de documentos.
 
 ## Instalación

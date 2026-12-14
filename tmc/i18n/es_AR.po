@@ -62,8 +62,10 @@ msgid "Active"
 msgstr "Activo"
 
 #. module: tmc
-#: model:ir.ui.menu,name:tmc.tmc_menu_actual_nomenclator
 #: model:ir.ui.menu,name:tmc.tmc_menu_dependence_order
+#: model:ir.ui.menu,name:tmc.tmc_menu_documents_current_classifier
+#: model_terms:ir.ui.view,arch_db:tmc.dependence_order_view_search
+#: model_terms:ir.ui.view,arch_db:tmc.dependence_view_search
 msgid "Current Classifier"
 msgstr "Clasificador Vigente"
 
@@ -150,7 +152,8 @@ msgstr "Ítem de Clasificador"
 
 #. module: tmc
 #: model:ir.actions.act_window,name:tmc.classifier_action_form
-#: model:ir.ui.menu,name:tmc.tmc_menu_institutional_classifiers_nomenclators
+#: model:ir.model.fields,field_description:tmc.field_tmc_dependence_order__classifier_ids
+#: model:ir.ui.menu,name:tmc.tmc_menu_classifier
 #: model_terms:ir.ui.view,arch_db:tmc.classifier_view_list
 msgid "Classifiers"
 msgstr "Clasificadores"
@@ -800,11 +803,6 @@ msgid "Institutional"
 msgstr "Institucional"
 
 #. module: tmc
-#: model:ir.model.fields,field_description:tmc.field_tmc_dependence_order__institutional_classifier_ids
-msgid "Institutional Classifier"
-msgstr "Clasificador Institucional"
-
-#. module: tmc
 #: model:ir.actions.act_window,name:tmc.document_action_form_ilar
 msgid "Instituto De Lucha Antipoliomielítica (ILAR)"
 msgstr "Instituto De Lucha Antipoliomielítica (ILAR)"
@@ -1079,12 +1077,6 @@ msgid "No hay documentos para mostrar."
 msgstr "No hay documentos para mostrar."
 
 #. module: tmc
-#: model_terms:ir.ui.view,arch_db:tmc.dependence_order_view_search
-#: model_terms:ir.ui.view,arch_db:tmc.dependence_view_search
-msgid "Clasificador Vigente"
-msgstr "Clasificador Vigente"
-
-#. module: tmc
 #: model:ir.model.fields,field_description:tmc.field_tmc_document__number
 #: model:ir.model.fields,field_description:tmc.field_tmc_document_act__number
 #: model:ir.model.fields,field_description:tmc.field_tmc_document_conv__number
@@ -1190,7 +1182,7 @@ msgid "Posición"
 msgstr "Posición"
 
 #. module: tmc
-#: model:ir.ui.menu,name:tmc.tmc_menu_previous_nomenclator
+#: model:ir.ui.menu,name:tmc.tmc_menu_documents_previous_classifiers
 msgid "Previous Classifiers"
 msgstr "Clasificadores Anteriores"
 
@@ -1513,6 +1505,13 @@ msgstr "Terminal de Ómnibus (TER)"
 msgid ""
 "There is already a classifier of this type for that period and due date"
 msgstr "Ya existe un clasificador de este tipo para ese período y vencimiento"
+
+#. module: tmc
+#. odoo-python
+#: code:addons/tmc/models/classifier.py:0
+#: code:addons/tmc/models/dependence_order.py:0
+msgid "Dependence orders can only belong to institutional classifiers"
+msgstr "Las órdenes de dependencia solo pueden pertenecer a clasificadores institucionales"
 
 #. module: tmc
 #. odoo-python

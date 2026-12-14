@@ -2,7 +2,7 @@ import re
 from datetime import datetime
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 
 from .classifier_item import KINDS, normalize_code
 
@@ -73,12 +73,12 @@ class Classifier(models.Model):
         for values in vals_list:
             year = datetime.strptime(str(values["period"]), "%Y")
             kind = values.get("kind") or self.default_get(["kind"])["kind"]
-            current_nomenclator = self.env["tmc.classifier"].search(
+            current_classifier = self.env["tmc.classifier"].search(
                 [("kind", "=", kind), ("due_date", "=", False)]
             )
             if year > datetime.today():
                 raise UserError(self.env._("Invalid period"))
-            if current_nomenclator:
+            if current_classifier:
                 # Full scan intended: find the newest classifier by period
                 # pylint: disable=no-search-all
                 newest = (
@@ -106,6 +106,16 @@ class Classifier(models.Model):
                             )
         return super().create(vals_list)
 
+    @api.constrains("kind", "dependence_order_ids")
+    def _institutional_kind_check(self):
+        for classifier in self:
+            if classifier.kind != "institutional" and classifier.dependence_order_ids:
+                raise ValidationError(
+                    self.env._(
+                        "Dependence orders can only belong to institutional classifiers"
+                    )
+                )
+
     def write(self, vals):
         result = super().write(vals)
 
@@ -125,7 +135,7 @@ class Classifier(models.Model):
 
     @api.model
     def parse_budget_code(self, code: str, period: str) -> dict:
-        """Split a budget code and check it against the catalogs of a period."""
+        """Split a budget code and check it against the classifiers of a period."""
         parts = [part.strip() for part in re.split(r"[.\-]", code.strip())]
         result = {"segments": {}, "items": {}, "warnings": []}
         if not all(part.isdecimal() for part in parts):

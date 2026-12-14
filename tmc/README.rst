@@ -12,7 +12,7 @@ Funcionalidades
 * Seguimiento de documentos por período
 * Clasificación jerárquica por temas (principal y secundario)
 * Gestión de dependencias municipales
-* Clasificador institucional (nomenclador)
+* Clasificador institucional
 * Resaltados y priorización de documentos
 * Asistente de edición masiva de temas
 

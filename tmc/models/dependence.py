@@ -36,7 +36,7 @@ class Dependence(models.Model):
     def name_search(self, name, domain=None, operator="ilike", limit=100):
         if not domain:
             domain = []
-        if self.env.context.get("search_default_filter_actual_nomenclator"):
+        if self.env.context.get("search_default_filter_current_classifier"):
             domain.extend([("in_current_classifier", "=", True)])
         return super().name_search(
             name=name, domain=domain, operator=operator, limit=limit

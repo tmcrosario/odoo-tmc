@@ -1,5 +1,5 @@
 from odoo import fields
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase, tagged
 
 
@@ -116,3 +116,28 @@ class TestClassifier(TransactionCase):
         self.assertTrue(dependence.in_current_classifier)
         classifier.due_date = fields.Date.today()
         self.assertFalse(order.in_current_classifier)
+
+    def _order_and_classifiers(self):
+        dependence = self.env["tmc.dependence"].create({"name": "Test dependence"})
+        order = self.env["tmc.dependence_order"].create(
+            {"code": "9.99.98", "dependence_id": dependence.id}
+        )
+        values = {"period": "2015", "due_date": "2015-06-30"}
+        institutional = self.Classifier.create({"kind": "institutional", **values})
+        source = self.Classifier.create({"kind": "source", **values})
+        return order, institutional, source
+
+    def test_orders_link_only_to_institutional_classifiers(self):
+        order, institutional, source = self._order_and_classifiers()
+        order.write({"classifier_ids": [fields.Command.link(institutional.id)]})
+        self.assertEqual(order.classifier_ids, institutional)
+        with self.assertRaises(ValidationError):
+            order.write({"classifier_ids": [fields.Command.link(source.id)]})
+        with self.assertRaises(ValidationError):
+            source.write({"dependence_order_ids": [fields.Command.link(order.id)]})
+
+    def test_kind_change_with_orders_is_rejected(self):
+        order, institutional, _source = self._order_and_classifiers()
+        institutional.write({"dependence_order_ids": [fields.Command.link(order.id)]})
+        with self.assertRaises(ValidationError):
+            institutional.kind = "function"

@@ -353,7 +353,7 @@ if year > datetime.today():
     raise UserError(_('Invalid period'))
 
 if newest and values['period'] < newest[0].period:
-    raise UserError(_('There is already a more recent nomenclator'))
+    raise UserError(_('There is already a more recent classifier'))
 
 # Validation example
 if record.date_end < record.date_start:

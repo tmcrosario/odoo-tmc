@@ -65,8 +65,8 @@
                 <field name="name" />
                 <field name="abbreviation" />
                 <filter
-                    string="Clasificador Vigente"
-                    name="filter_actual_nomenclator"
+                    string="Current Classifier"
+                    name="filter_current_classifier"
                     domain="[('in_current_classifier', '=', True)]"
                 />
                 <filter

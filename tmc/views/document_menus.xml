@@ -9,7 +9,7 @@
     />
 
     <menuitem
-        id="tmc_menu_actual_nomenclator"
+        id="tmc_menu_documents_current_classifier"
         name="Current Classifier"
         parent="tmc_menu_dependence_documents"
         sequence="5"
@@ -18,7 +18,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_amb"
         name="Ambiente y Espacio Público"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="5"
         action="document_action_form_amb"
     />
@@ -26,7 +26,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_conv"
         name="Control y Convivencia"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="10"
         action="document_action_form_conv"
     />
@@ -34,7 +34,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_cul"
         name="Cultura y Educación"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="15"
         action="document_action_form_cul"
     />
@@ -42,7 +42,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_dem"
         name="Departamento Ejecutivo"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="20"
         action="document_action_form_dem"
     />
@@ -50,7 +50,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_dep"
         name="Deporte y Turismo"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="25"
         action="document_action_form_dep"
     />
@@ -58,7 +58,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_dee"
         name="Desarrollo Económico y Empleo"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="30"
         action="document_action_form_dee"
     />
@@ -66,21 +66,21 @@
     <menuitem
         id="tmc_menu_dependence_documents_dhh"
         name="Desarrollo Humano y Hábitat"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="35"
         action="document_action_form_dhh"
     />
 
     <!-- <menuitem id="tmc_menu_dependence_documents_gral_int"
         name="General de Intendencia"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="40"
         action="document_action_form_gral_int" /> -->
 
     <menuitem
         id="tmc_menu_dependence_documents_gob"
         name="Gobierno"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="45"
         action="document_action_form_gob"
     />
@@ -88,7 +88,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_hac"
         name="Hacienda y Economía"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="50"
         action="document_action_form_hac"
     />
@@ -96,7 +96,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_gen"
         name="Igualdad, Género y Derechos Humanos"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="55"
         action="document_action_form_gen"
     />
@@ -104,7 +104,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_gab"
         name="Jefatura de Gabinete"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="58"
         action="document_action_form_gab"
     />
@@ -112,7 +112,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_mov_2"
         name="Movilidad"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="65"
         action="document_action_form_mov_2"
     />
@@ -120,7 +120,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_obr"
         name="Obras Públicas"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="70"
         action="document_action_form_obr"
     />
@@ -128,7 +128,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_pla"
         name="Planeamiento"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="75"
         action="document_action_form_pla"
     />
@@ -136,13 +136,13 @@
     <menuitem
         id="tmc_menu_dependence_documents_sal"
         name="Salud Pública"
-        parent="tmc_menu_actual_nomenclator"
+        parent="tmc_menu_documents_current_classifier"
         sequence="80"
         action="document_action_form_sal"
     />
 
     <menuitem
-        id="tmc_menu_previous_nomenclator"
+        id="tmc_menu_documents_previous_classifiers"
         name="Previous Classifiers"
         parent="tmc_menu_dependence_documents"
         sequence="10"
@@ -151,7 +151,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_des"
         name="Desarrollo Social"
-        parent="tmc_menu_previous_nomenclator"
+        parent="tmc_menu_documents_previous_classifiers"
         sequence="5"
         action="document_action_form_des"
     />
@@ -159,7 +159,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_econ"
         name="Economía Social"
-        parent="tmc_menu_previous_nomenclator"
+        parent="tmc_menu_documents_previous_classifiers"
         sequence="10"
         action="document_action_form_econ"
     />
@@ -167,7 +167,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_gral"
         name="General"
-        parent="tmc_menu_previous_nomenclator"
+        parent="tmc_menu_documents_previous_classifiers"
         sequence="15"
         action="document_action_form_gral"
     />
@@ -175,7 +175,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_mod"
         name="Modernización y Cercanía"
-        parent="tmc_menu_previous_nomenclator"
+        parent="tmc_menu_documents_previous_classifiers"
         sequence="17"
         action="document_action_form_mod"
     />
@@ -183,7 +183,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_prod"
         name="Producción y Desarrollo Local"
-        parent="tmc_menu_previous_nomenclator"
+        parent="tmc_menu_documents_previous_classifiers"
         sequence="20"
         action="document_action_form_prod"
     />
@@ -191,7 +191,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_prodei"
         name="Producción, Empleo e Innovación"
-        parent="tmc_menu_previous_nomenclator"
+        parent="tmc_menu_documents_previous_classifiers"
         sequence="25"
         action="document_action_form_prodei"
     />
@@ -199,7 +199,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_prom"
         name="Promoción Social"
-        parent="tmc_menu_previous_nomenclator"
+        parent="tmc_menu_documents_previous_classifiers"
         sequence="30"
         action="document_action_form_prom"
     />
@@ -207,7 +207,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_ser"
         name="Servicios Públicos y Medio Ambiente"
-        parent="tmc_menu_previous_nomenclator"
+        parent="tmc_menu_documents_previous_classifiers"
         sequence="35"
         action="document_action_form_ser"
     />
@@ -215,7 +215,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_mov"
         name="Transporte y Movilidad"
-        parent="tmc_menu_previous_nomenclator"
+        parent="tmc_menu_documents_previous_classifiers"
         sequence="40"
         action="document_action_form_mov"
     />
@@ -223,7 +223,7 @@
     <menuitem
         id="tmc_menu_dependence_documents_tur"
         name="Turismo"
-        parent="tmc_menu_previous_nomenclator"
+        parent="tmc_menu_documents_previous_classifiers"
         sequence="45"
         action="document_action_form_tur"
     />
