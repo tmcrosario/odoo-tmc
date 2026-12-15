@@ -116,6 +116,21 @@ class TestClassifier(TransactionCase):
         self.assertTrue(dependence.in_current_classifier)
         classifier.due_date = fields.Date.today()
         self.assertFalse(order.in_current_classifier)
+        self.assertFalse(dependence.in_current_classifier)
+
+    def test_in_current_classifier_on_create_with_orders(self):
+        dependence = self.env["tmc.dependence"].create({"name": "Test dependence"})
+        order = self.env["tmc.dependence_order"].create(
+            {"code": "9.99.97", "dependence_id": dependence.id}
+        )
+        self.Classifier.create(
+            {
+                "period": str(fields.Date.today().year),
+                "due_date": False,
+                "dependence_order_ids": [fields.Command.link(order.id)],
+            }
+        )
+        self.assertTrue(dependence.in_current_classifier)
 
     def _order_and_classifiers(self):
         dependence = self.env["tmc.dependence"].create({"name": "Test dependence"})

@@ -116,23 +116,6 @@ class Classifier(models.Model):
                     )
                 )
 
-    def write(self, vals):
-        result = super().write(vals)
-
-        if "dependence_order_ids" in vals:
-            for record in self:
-                if record.kind == "institutional" and not record.due_date:
-                    # Full scan intended: reset the flag on every dependence
-                    # pylint: disable=no-search-all
-                    self.env["tmc.dependence"].search([]).write(
-                        {"in_current_classifier": False}
-                    )
-                    for dep_order in record.dependence_order_ids:
-                        dep_order.dependence_id.in_current_classifier = True
-                    break
-
-        return result
-
     @api.model
     def parse_budget_code(self, code: str, period: str) -> dict:
         """Split a budget code and check it against the classifiers of a period."""
