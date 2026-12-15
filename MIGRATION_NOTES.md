@@ -35,7 +35,7 @@ finished the remaining leftovers below. Nothing was harvested from the `18.0` br
   (`document.py`, `dependence.py`, `office.py`, `document_topic.py`, `document_type.py`,
   `highlight.py`, `institutional_classifier.py`). Per-field `translate=True` left
   intact.
-- `_sql_constraints` left as-is (the repo's CLAUDE.md endorses that style;
+- `_sql_constraints` left as-is (this repo's AGENTS.md endorses that style;
   `tmc.document` already uses the modern `models.Constraint` form — left untouched).
 
 ### Views
@@ -62,12 +62,22 @@ finished the remaining leftovers below. Nothing was harvested from the `18.0` br
 
 ### Manifest
 
-- `version` already `19.0.1.0.0`. License `AGPL-3`.
-- **`depends` restored**: was fully commented out. Set to `["base"]`. The two OCA/custom
-  modules (`web_tree_many2one_clickable`, `remove_odoo_enterprise`) are kept
-  **commented** with `# TODO(19.0 migration)` because their 19.0 availability is
-  unverified (offline).
+- License `AGPL-3`. `version` is bumped on every migration (see below).
+- **`depends`**: `base`, `web_tree_many2one_clickable` (OCA/web),
+  `remove_odoo_enterprise` (OCA/server-brand) and `web_classic_form_buttons`
+  (odoo-tmc-customizations, form Save/Discard buttons).
 - **`tmc_data` is deliberately NOT added to `depends`** — see Runtime couplings.
+
+### Migrations (existing databases)
+
+- `1.2.0`: `tmc.institutional_classifier` renamed to `tmc.classifier` (model and
+  tables).
+- `1.4.0`: `tmc_dependence.in_actual_nomenclator` renamed to `in_current_classifier`.
+- `1.5.0`: `tmc.dependence_order.institutional_classifier_ids` renamed to
+  `classifier_ids` (field row and external ids, the relation table keeps its name), plus
+  the three classifier menu external ids.
+- `1.6.0`: `tmc.dependence.in_current_classifier` became a stored compute, so its column
+  is refreshed after the update.
 
 ## Runtime couplings (important)
 

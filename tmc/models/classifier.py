@@ -27,13 +27,7 @@ class Classifier(models.Model):
     kind = fields.Selection(selection=KINDS, required=True, default="institutional")
 
     # Fixed lower bound: a rolling window invalidates seeded records over time
-    period = fields.Selection(
-        selection=[
-            (str(num), str(num))
-            for num in reversed(range(2015, datetime.now().year + 1))
-        ],
-        required=True,
-    )
+    period = fields.Selection(selection="_selection_period", required=True)
 
     due_date = fields.Date()
 
@@ -57,6 +51,14 @@ class Classifier(models.Model):
         "UNIQUE NULLS NOT DISTINCT (kind, period, due_date)",
         "There is already a classifier of this type for that period and due date",
     )
+
+    @api.model
+    def _selection_period(self):
+        # Evaluated on every read so a server running across New Year picks the new year
+        return [
+            (str(num), str(num))
+            for num in reversed(range(2015, datetime.now().year + 1))
+        ]
 
     @api.depends("period", "due_date")
     def _compute_display_name(self):

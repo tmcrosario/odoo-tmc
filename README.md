@@ -23,6 +23,8 @@ Sistema de gestión documental del Tribunal Municipal de Cuentas de Rosario.
 
 Dependencias OCA: [`web`](https://github.com/OCA/web) (`web_tree_many2one_clickable`), [`server-brand`](https://github.com/OCA/server-brand) (`remove_odoo_enterprise`).
 
+Además requiere `web_classic_form_buttons` de [`odoo-tmc-customizations`](https://github.com/tmcrosario/odoo-tmc-customizations) (botones Guardar y Descartar del formulario).
+
 Agregar a la ruta de addons, actualizar aplicaciones e instalar «TMC Base».
 
 ## Licencia

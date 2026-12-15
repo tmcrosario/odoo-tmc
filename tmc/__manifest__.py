@@ -10,6 +10,7 @@
         "base",
         "web_tree_many2one_clickable",
         "remove_odoo_enterprise",
+        "web_classic_form_buttons",
         # NOTE: tmc references tmc_data records at runtime via env.ref
         # (seq_tmc_act, document topics). This is an intentional RUNTIME coupling,
         # not a manifest dependency: tmc_data depends on tmc, so declaring tmc_data

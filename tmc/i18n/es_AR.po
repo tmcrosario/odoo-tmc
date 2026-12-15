@@ -1613,3 +1613,13 @@ msgstr "El nombre del sistema debe ser único"
 #: code:addons/tmc/models/highlight.py:0
 msgid "medium"
 msgstr "medio"
+
+#. module: tmc
+#: model:ir.model,name:tmc.model_tmc_report_logo
+msgid "Institutional Logo for Printed Reports"
+msgstr "Logo institucional para reportes impresos"
+
+#. module: tmc
+#: model:ir.model.fields,field_description:tmc.field_tmc_dependence_order__parent_name
+msgid "Parent Name"
+msgstr "Nombre de la dependencia superior"

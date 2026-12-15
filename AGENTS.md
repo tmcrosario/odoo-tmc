@@ -318,6 +318,7 @@ topic_counts = self.env['tmc.document'].read_group(
         'base',
         'web_tree_many2one_clickable',
         'remove_odoo_enterprise',
+        'web_classic_form_buttons',
     ],
     'data': [
         'security/groups.xml',

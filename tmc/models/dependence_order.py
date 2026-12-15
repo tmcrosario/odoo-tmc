@@ -23,6 +23,7 @@ class DependenceOrder(models.Model):
         string="Parent Name", related="parent_id.name", readonly=True
     )
 
+    # The relation keeps its original name so the table is not migrated
     classifier_ids = fields.Many2many(
         string="Classifiers",
         comodel_name="tmc.classifier",
