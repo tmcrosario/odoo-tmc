@@ -17,9 +17,6 @@ access_tmc_document_topic_read_only,tmc.document_topic.read_only,model_tmc_docum
 access_tmc_highlight_manager,tmc.highlight.manager,model_tmc_highlight,group_manager,1,1,1,1
 access_tmc_highlight_user,tmc.highlight.user,model_tmc_highlight,group_user,1,1,1,1
 access_tmc_highlight_read_only,tmc.highlight.read_only,model_tmc_highlight,group_read_only,1,0,0,0
-access_tmc_document_exp_manager,tmc.document_exp.manager,model_tmc_document_exp,group_manager,1,1,1,1
-access_tmc_document_exp_user,tmc.document_exp.user,model_tmc_document_exp,group_user,1,0,0,0
-access_tmc_document_exp_read_only,tmc.document_exp.read_only,model_tmc_document_exp,group_read_only,1,0,0,0
 access_tmc_document_ext_manager,tmc.document_ext.manager,model_tmc_document_ext,group_manager,1,1,1,1
 access_tmc_document_ext_user,tmc.document_ext.user,model_tmc_document_ext,group_user,1,0,0,0
 access_tmc_document_ext_read_only,tmc.document_ext.read_only,model_tmc_document_ext,group_read_only,1,0,0,0

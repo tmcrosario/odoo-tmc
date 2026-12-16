@@ -246,8 +246,11 @@ class Document(models.Model):
                 # Types like JUN, NTA and NJC declare a model with no class
                 if reference_model not in document.env:
                     continue
-                reference_document = document.env[reference_model].search(
-                    [("document_id", "=", document.id)], limit=1
+                # sudo: only the id is exposed, and some types have no tmc ACL
+                reference_document = (
+                    document.env[reference_model]
+                    .sudo()
+                    .search([("document_id", "=", document.id)], limit=1)
                 )
                 if reference_document:
                     document.reference_document = reference_document.id
