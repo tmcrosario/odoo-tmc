@@ -287,7 +287,8 @@ class Document(models.Model):
 
             if vals.get("date"):
                 if (
-                    str(int(vals.get("date")[:4])) != str(vals.get("period"))
+                    str(fields.Date.to_date(vals["date"]).year)
+                    != str(vals.get("period"))
                     and doc_type_abbr != "CONV"
                 ):
                     message = self.env._("Date does not match with period")
@@ -339,9 +340,10 @@ class Document(models.Model):
                     raise exceptions.UserError(message)
 
         if vals.get("date"):
+            year = str(fields.Date.to_date(vals["date"]).year)
             for document in self:
                 if (
-                    vals["date"][:4] != str(document.period)
+                    year != str(vals.get("period", document.period))
                     and document.document_type_id.abbreviation != "CONV"
                 ):
                     message = self.env._("Date does not match with period")
