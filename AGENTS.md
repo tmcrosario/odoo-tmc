@@ -697,6 +697,15 @@ Document highlights/priorities for important tracking.
 - `document_id` - Related document
 - Priority level (high, medium)
 
+### Runtime coupling with `tmc_data`
+
+`tmc.document` reads `tmc_data` records through `env.ref`: `tmc_data.seq_tmc_act` (in
+`_compute_name` and `create`) and the topics
+`tmc_data.tmc_document_topic_modifica_presupuesto` and
+`tmc_data.tmc_document_topic_periodo` (in `write`). `tmc_data` depends on `tmc`, so
+`tmc_data` must not go in `tmc`'s `depends`: Odoo refuses the circular dependency. Both
+modules are always installed together.
+
 ### Views Structure
 
 The module includes comprehensive views for all models:

@@ -14,7 +14,7 @@
         # NOTE: tmc references tmc_data records at runtime via env.ref
         # (seq_tmc_act, document topics). This is an intentional RUNTIME coupling,
         # not a manifest dependency: tmc_data depends on tmc, so declaring tmc_data
-        # here would create a circular dependency. See MIGRATION_NOTES.md.
+        # here would create a circular dependency. See AGENTS.md.
     ],
     "data": [
         "security/groups.xml",
