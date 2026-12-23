@@ -995,6 +995,11 @@ msgid "Model"
 msgstr "Modelo"
 
 #. module: tmc
+#: model:ir.ui.menu,name:tmc.tmc_menu_dependence_documents_cer
+msgid "Cercanía y Gestión Ciudadana"
+msgstr "Cercanía y Gestión Ciudadana"
+
+#. module: tmc
 #: model:ir.ui.menu,name:tmc.tmc_menu_dependence_documents_mod
 msgid "Modernización y Cercanía"
 msgstr "Modernización y Cercanía"
@@ -1058,6 +1063,7 @@ msgstr "No hay clasificador de %(kind)s cargado para %(period)s"
 #: model_terms:ir.actions.act_window,help:tmc.document_action_form_hip
 #: model_terms:ir.actions.act_window,help:tmc.document_action_form_ilar
 #: model_terms:ir.actions.act_window,help:tmc.document_action_form_imps
+#: model_terms:ir.actions.act_window,help:tmc.document_action_form_cer
 #: model_terms:ir.actions.act_window,help:tmc.document_action_form_mod
 #: model_terms:ir.actions.act_window,help:tmc.document_action_form_mov
 #: model_terms:ir.actions.act_window,help:tmc.document_action_form_mov_2
@@ -1388,6 +1394,11 @@ msgid "Secretaría de Igualdad, Género y Derechos Humanos (GDH)"
 msgstr "Secretaría de Género y Derechos Humanos (GDH)"
 
 #. module: tmc
+#: model:ir.actions.act_window,name:tmc.document_action_form_cer
+msgid "Secretaría de Cercanía y Gestión Ciudadana (CER)"
+msgstr "Secretaría de Cercanía y Gestión Ciudadana (CER)"
+
+#. module: tmc
 #: model:ir.actions.act_window,name:tmc.document_action_form_mod
 msgid "Secretaría de Modernización y Cercanía (MOD)"
 msgstr "Secretaría de Modernización y Cercanía (MOD)"
@@ -1593,6 +1604,12 @@ msgstr "Usuario"
 
 #. module: tmc
 #. odoo-python
+#: code:addons/tmc/models/document_topic.py:0
+msgid "You cannot delete a topic that is used in documents."
+msgstr "No se puede eliminar un tema que se usa en documentos."
+
+#. module: tmc
+#. odoo-python
 #: code:addons/tmc/models/document.py:0
 msgid "You must specify a period."
 msgstr "Debe especificar un período."
@@ -1602,12 +1619,6 @@ msgstr "Debe especificar un período."
 #: code:addons/tmc/models/highlight.py:0
 msgid "low"
 msgstr "bajo"
-
-#. module: tmc
-#. odoo-python
-#: code:addons/tmc/models/document_topic.py:0
-msgid "You cannot delete a topic that is used in documents."
-msgstr "No se puede eliminar un tema que se usa en documentos."
 
 #. module: tmc
 #: model:ir.model.constraint,message:tmc.constraint_tmc_system_name_unique
