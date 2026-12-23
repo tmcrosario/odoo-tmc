@@ -35,7 +35,7 @@ class Document(models.Model):
         # historical periods and break migrated records
         selection=lambda self: [
             (str(num), str(num))
-            for num in reversed(range(1948, fields.Date.today().year + 1))
+            for num in reversed(range(1948, fields.Date.context_today(self).year + 1))
         ],
         required=True,
     )
@@ -127,7 +127,7 @@ class Document(models.Model):
     @api.constrains("date")
     def _check_date_not_future(self):
         for document in self:
-            if document.date and document.date > fields.Date.today():
+            if document.date and document.date > fields.Date.context_today(document):
                 raise exceptions.ValidationError(
                     self.env._("Date cannot be in the future.")
                 )
@@ -193,7 +193,7 @@ class Document(models.Model):
     def _check_period(self):
         for document in self:
             period = int(document.period)
-            if not (1000 <= period <= fields.Date.today().year):
+            if not (1000 <= period <= fields.Date.context_today(document).year):
                 raise exceptions.ValidationError(self.env._("Invalid period"))
             if period < 1948:
                 raise exceptions.ValidationError(

@@ -1,4 +1,6 @@
-from odoo.exceptions import UserError
+from freezegun import freeze_time
+
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import common, tagged
 
 
@@ -249,3 +251,24 @@ class TestDocument(common.TransactionCase):
                     "period": "2026",
                 }
             )
+
+    # 01:00 UTC is still the previous day, and year, in Argentina
+    @freeze_time("2027-01-01 01:00:00")
+    def test_future_date_and_period_use_the_user_timezone(self):
+        documents = self.env["tmc.document"].with_context(
+            tz="America/Argentina/Buenos_Aires"
+        )
+        vals = {
+            "dependence_id": self.env["tmc.dependence"]
+            .create({"name": "Timezone dependence", "abbreviation": "TZD"})
+            .id,
+            "document_type_id": self.env["tmc.document_type"]
+            .create({"name": "Timezone type", "abbreviation": "TZT"})
+            .id,
+            "number": 1,
+        }
+        with self.assertRaises(ValidationError):
+            documents.create(dict(vals, period="2027"))
+        self.assertTrue(documents.create(dict(vals, period="2026")))
+        with freeze_time("2026-06-02 01:00:00"), self.assertRaises(ValidationError):
+            documents.create(dict(vals, number=2, period="2026", date="2026-06-02"))
