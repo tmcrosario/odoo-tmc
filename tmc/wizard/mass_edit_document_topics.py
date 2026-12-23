@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import Command, fields, models
 
 
 class MassEditDocumentTopics(models.TransientModel):
@@ -24,13 +24,15 @@ class MassEditDocumentTopics(models.TransientModel):
     )
 
     def save_document_topics(self):
-        if self.env.context.get("remove_document_topics"):
-            for document_id in self.env.context.get("active_ids"):
-                document_obj = self.env["tmc.document"].browse(document_id)
-                document_obj.main_topic_ids -= self.main_topic_ids
-                document_obj.secondary_topic_ids -= self.secondary_topic_ids
-        else:
-            for document_id in self.env.context.get("active_ids"):
-                document_obj = self.env["tmc.document"].browse(document_id)
-                document_obj.main_topic_ids |= self.main_topic_ids
-                document_obj.secondary_topic_ids |= self.secondary_topic_ids
+        remove = self.env.context.get("remove_document_topics")
+        command = Command.unlink if remove else Command.link
+        documents = self.env["tmc.document"].browse(self.env.context.get("active_ids"))
+        # Single write so the topic constraint sees both fields at once
+        documents.write(
+            {
+                "main_topic_ids": [command(i) for i in self.main_topic_ids.ids],
+                "secondary_topic_ids": [
+                    command(i) for i in self.secondary_topic_ids.ids
+                ],
+            }
+        )

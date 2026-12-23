@@ -143,6 +143,27 @@ class Document(models.Model):
                     self.env._("'Object' must not exceed 125 characters.")
                 )
 
+    @api.constrains("main_topic_ids", "secondary_topic_ids")
+    def _check_period_topic(self):
+        # tmc_data depends on tmc, so its topics may not exist yet
+        period_topic = self.env.ref(
+            "tmc_data.tmc_document_topic_periodo", raise_if_not_found=False
+        )
+        budget_topic = self.env.ref(
+            "tmc_data.tmc_document_topic_modifica_presupuesto",
+            raise_if_not_found=False,
+        )
+        if not period_topic or not budget_topic:
+            return
+        for document in self:
+            if (
+                document.main_topic_ids & (period_topic | budget_topic)
+                and period_topic not in document.secondary_topic_ids.parent_id
+            ):
+                raise exceptions.ValidationError(
+                    self.env._("You must specify a period.")
+                )
+
     @api.depends(
         "related_document_ids", "related_document_ids.document_type_id.abbreviation"
     )
@@ -302,43 +323,7 @@ class Document(models.Model):
 
         return super().create(vals_list)
 
-    def write(self, vals):  # noqa: C901
-        # Topic/date/related-doc validation branches; refactor deferred until
-        # after the 14->19 migration is validated to avoid behavior drift
-        if vals.get("main_topic_ids"):
-            message = self.env._("You must specify a period.")
-            # Handle different possible formats of main_topic_ids
-            main_topics = vals["main_topic_ids"]
-            if main_topics and isinstance(main_topics, list) and len(main_topics) > 0:
-                if (
-                    isinstance(main_topics[0], (list, tuple))
-                    and len(main_topics[0]) > 2
-                ):
-                    main_topics_set = set(main_topics[0][2])
-                else:
-                    main_topics_set = set()
-            else:
-                main_topics_set = set()
-
-            mp_topic = self.env.ref("tmc_data.tmc_document_topic_modifica_presupuesto")
-            p_topic = self.env.ref("tmc_data.tmc_document_topic_periodo")
-
-            p_topic_map = p_topic.mapped("id")
-            if main_topics_set.intersection(p_topic_map):
-                if vals.get("secondary_topic_ids"):
-                    domain = [
-                        ("id", "in", vals["secondary_topic_ids"][0][2]),
-                        ("parent_id", "=", p_topic.id),
-                    ]
-                    if not self.env["tmc.document_topic"].search(domain):
-                        raise exceptions.UserError(message)
-                else:
-                    raise exceptions.UserError(message)
-            else:
-                mp_topic_map = mp_topic.mapped("id")
-                if main_topics_set.intersection(mp_topic_map):
-                    raise exceptions.UserError(message)
-
+    def write(self, vals):
         if vals.get("date"):
             year = str(fields.Date.to_date(vals["date"]).year)
             for document in self:
