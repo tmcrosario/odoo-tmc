@@ -91,3 +91,17 @@ class TestTmcSecurity(common.TransactionCase):
         report = self.env.ref("tmc.action_dependence_document_topics_report")
         action = report.with_user(user).report_action(self.env["tmc.dependence"])
         self.assertEqual(action["report_name"], report.report_name)
+
+    def test_document_and_employee_rights(self):
+        def rights(model, group):
+            user = common.new_test_user(
+                self.env, login=f"tmc_acl_{group}_{model}", groups=f"tmc.{group}"
+            )
+            records = self.env[model].with_user(user)
+            return [records.has_access(op) for op in ("write", "create", "unlink")]
+
+        self.assertEqual(rights("tmc.document", "group_user"), [True, True, False])
+        self.assertEqual(rights("tmc.document", "group_manager"), [True, True, False])
+        self.assertEqual(
+            rights("tmc.hr.employee", "group_personal"), [False, False, False]
+        )
