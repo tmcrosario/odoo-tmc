@@ -1604,6 +1604,12 @@ msgid "low"
 msgstr "bajo"
 
 #. module: tmc
+#. odoo-python
+#: code:addons/tmc/models/document_topic.py:0
+msgid "You cannot delete a topic that is used in documents."
+msgstr "No se puede eliminar un tema que se usa en documentos."
+
+#. module: tmc
 #: model:ir.model.constraint,message:tmc.constraint_tmc_system_name_unique
 msgid "System name must be unique"
 msgstr "El nombre del sistema debe ser único"

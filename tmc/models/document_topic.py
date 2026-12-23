@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 
 class DocumentTopic(models.Model):
@@ -45,6 +46,18 @@ class DocumentTopic(models.Model):
     color = fields.Integer()
 
     name = fields.Char(translate=True)
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_used_topic(self):
+        domain = [
+            "|",
+            ("main_topic_ids", "in", self.ids),
+            ("secondary_topic_ids", "in", self.ids),
+        ]
+        if self.env["tmc.document"].sudo().search_count(domain, limit=1):
+            raise UserError(
+                self.env._("You cannot delete a topic that is used in documents.")
+            )
 
     @api.depends("parent_id", "parent_id.parent_id")
     def _compute_first_parent(self):

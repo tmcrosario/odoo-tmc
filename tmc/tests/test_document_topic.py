@@ -1,5 +1,5 @@
 from odoo import Command
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import common, tagged
 
 
@@ -65,3 +65,15 @@ class TestDocumentTopic(common.TransactionCase):
         ).save_document_topics()
         self.assertFalse(self.document.main_topic_ids)
         self.assertFalse(self.document.secondary_topic_ids)
+
+    def test_used_topics_cannot_be_deleted(self):
+        self.document.write(
+            {
+                "main_topic_ids": [Command.set(self.main.ids)],
+                "secondary_topic_ids": [Command.set(self.secondary.ids)],
+            }
+        )
+        for topic in (self.main, self.secondary):
+            with self.assertRaises(UserError):
+                topic.unlink()
+        self.year.unlink()
