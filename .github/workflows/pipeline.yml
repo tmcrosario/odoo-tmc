@@ -17,6 +17,8 @@ permissions:
 jobs:
   trigger:
     name: "Trigger the stack deployment"
+    # Off until the 19.0 cutover, like the deployment itself
+    if: vars.DEPLOY_19 == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
