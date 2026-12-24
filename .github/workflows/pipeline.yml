@@ -15,8 +15,35 @@ permissions:
   contents: read
 
 jobs:
-  deploy:
-    uses: tmcrosario/odoo-docker-stack/.github/workflows/deploy.yml@19.0
-    with:
-      modules: ${{ inputs.modules }}
-    secrets: inherit
+  trigger:
+    name: "Trigger the stack deployment"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Dispatch the changed modules
+        env:
+          REQUESTED: ${{ inputs.modules }}
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ secrets.STACK_DISPATCH_TOKEN }}
+        run: |
+          list="$REQUESTED"
+          if [ -z "$list" ]; then
+            # Without a previous commit, take every module of the repository
+            if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              changed=$(git diff --name-only "$BEFORE" HEAD | cut -d/ -f1 | sort -u)
+            else
+              changed=$(git ls-files | cut -d/ -f1 | sort -u)
+            fi
+            for dir in $changed; do
+              if [ -f "$dir/__manifest__.py" ]; then list="$list${list:+,}$dir"; fi
+            done
+          fi
+          if [ -z "$list" ]; then
+            echo "No module changed, nothing to deploy"
+            exit 0
+          fi
+          gh workflow run deploy.yml --repo tmcrosario/odoo-docker-stack \
+            --ref 19.0 -f modules="$list"
