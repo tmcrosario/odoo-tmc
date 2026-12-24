@@ -164,9 +164,8 @@ class Document(models.Model):
                     self.env._("You must specify a period.")
                 )
 
-    @api.depends(
-        "related_document_ids", "related_document_ids.document_type_id.abbreviation"
-    )
+    # Not on the type's abbreviation: reloading seed data rewrites documents
+    @api.depends("related_document_ids", "related_document_ids.document_type_id")
     def _compute_related_to_dictamen(self):
         for document in self:
             has_dictamen = any(
