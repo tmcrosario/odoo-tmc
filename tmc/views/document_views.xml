@@ -7,6 +7,7 @@
         <field name="arch" type="xml">
             <list
                 string="Documents"
+                count_limit="1000000"
                 decoration-danger="highest_highlight=='high'"
                 decoration-warning="highest_highlight=='medium'"
             >
@@ -30,7 +31,7 @@
         <field name="model">tmc.document</field>
         <field name="priority">10</field>
         <field name="arch" type="xml">
-            <list string="Documents">
+            <list string="Documents" count_limit="1000000">
                 <field name="name" />
                 <field name="date" options="{'numeric': True}" />
                 <field name="document_object" optional="show" />
