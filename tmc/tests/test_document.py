@@ -25,6 +25,25 @@ class TestDocument(common.TransactionCase):
             }
         )
 
+    def test_period_change_is_checked_against_the_date(self):
+        dependence = self.env["tmc.dependence"].search(
+            [("abbreviation", "=", "DEM")], limit=1
+        )
+        document_type = self.env["tmc.document_type"].search(
+            [("abbreviation", "=", "DEC")], limit=1
+        )
+        document = self.env["tmc.document"].create(
+            {
+                "dependence_id": dependence.id,
+                "document_type_id": document_type.id,
+                "number": 3,
+                "period": "2020",
+                "date": "2020-05-04",
+            }
+        )
+        with self.assertRaises(UserError):
+            document.write({"period": "2019"})
+
     def test_period_allows_historical_years(self):
         # Migrated documents predate the old rolling window; 1948+ must stay
         # selectable or they fail Selection validation on save

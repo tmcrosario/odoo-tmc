@@ -339,11 +339,12 @@ class Document(models.Model):
         return super().create(vals_list)
 
     def write(self, vals):
-        if vals.get("date"):
-            year = str(fields.Date.to_date(vals["date"]).year)
+        if "date" in vals or "period" in vals:
             for document in self:
+                date = fields.Date.to_date(vals.get("date", document.date))
                 if (
-                    year != str(vals.get("period", document.period))
+                    date
+                    and str(date.year) != str(vals.get("period", document.period))
                     and document.document_type_id.abbreviation != "CONV"
                 ):
                     message = self.env._("Date does not match with period")
