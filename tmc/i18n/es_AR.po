@@ -111,7 +111,7 @@ msgstr "Aplicable"
 #. module: tmc
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee__bank_account_number
 msgid "Bank Account Number"
-msgstr "Nº Cuenta Bancara"
+msgstr "Nº Cuenta Bancaria"
 
 #. module: tmc
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee__bank_branch
@@ -1642,3 +1642,8 @@ msgstr "Logo institucional para reportes impresos"
 #: model:ir.model.fields,field_description:tmc.field_tmc_dependence_order__parent_name
 msgid "Parent Name"
 msgstr "Nombre de la dependencia superior"
+
+#. module: tmc
+#: model:res.groups,name:tmc.group_personal_manager
+msgid "Personnel Manager"
+msgstr "Responsable de Personal"

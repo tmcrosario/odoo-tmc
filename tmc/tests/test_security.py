@@ -61,11 +61,22 @@ class TestTmcSecurity(common.TransactionCase):
         personal = common.new_test_user(
             self.env, login="tmc_bank_personal", groups="tmc.group_personal"
         )
+        manager = common.new_test_user(
+            self.env, login="tmc_bank_gd_manager", groups="tmc.group_manager"
+        )
+        boss = common.new_test_user(
+            self.env, login="tmc_bank_boss", groups="tmc.group_personal_manager"
+        )
+        admin = common.new_test_user(
+            self.env, login="tmc_bank_admin", groups="tmc.group_user,base.group_system"
+        )
         for field in ("bank_account_number", "bank_branch"):
-            with self.assertRaises(AccessError):
-                employee.with_user(reader).read([field])
-        self.assertEqual(employee.with_user(personal).bank_account_number, "1-23")
-        self.assertEqual(employee.with_user(personal).bank_branch, 20)
+            for user in (reader, personal, manager):
+                with self.assertRaises(AccessError):
+                    employee.with_user(user).read([field])
+        for user in (boss, admin):
+            self.assertEqual(employee.with_user(user).bank_account_number, "1-23")
+            self.assertEqual(employee.with_user(user).bank_branch, 20)
 
     def test_only_manager_sets_added_to_classifier(self):
         dependence = self.env["tmc.dependence"].create({"name": "Test dependence"})

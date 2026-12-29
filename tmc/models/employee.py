@@ -12,9 +12,11 @@ class Employee(models.Model):
 
     docket_number = fields.Integer()
 
-    bank_account_number = fields.Char(groups="tmc.group_personal,tmc.group_manager")
+    bank_account_number = fields.Char(
+        groups="tmc.group_personal_manager,base.group_system"
+    )
 
-    bank_branch = fields.Integer(groups="tmc.group_personal,tmc.group_manager")
+    bank_branch = fields.Integer(groups="tmc.group_personal_manager,base.group_system")
 
     admission_date = fields.Date()
 
