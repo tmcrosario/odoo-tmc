@@ -1,5 +1,6 @@
 from freezegun import freeze_time
 
+from odoo import Command
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import common, tagged
 
@@ -272,3 +273,22 @@ class TestDocument(common.TransactionCase):
         self.assertTrue(documents.create(dict(vals, period="2026")))
         with freeze_time("2026-06-02 01:00:00"), self.assertRaises(ValidationError):
             documents.create(dict(vals, number=2, period="2026", date="2026-06-02"))
+
+    def test_open_highlights(self):
+        dependence = self.env["tmc.dependence"].create(
+            {"name": "Highlight dependence", "abbreviation": "HGL"}
+        )
+        document = self.env["tmc.document"].create(
+            {
+                "dependence_id": dependence.id,
+                "document_type_id": self.env["tmc.document_type"]
+                .search([("abbreviation", "=", "DEC")], limit=1)
+                .id,
+                "number": 1,
+                "period": "2020",
+                "highlight_ids": [Command.create({"comment": "Note"})],
+            }
+        )
+        action = document.action_open_highlights()
+        found = self.env[action["res_model"]].search(action["domain"])
+        self.assertEqual(found, document.highlight_ids)

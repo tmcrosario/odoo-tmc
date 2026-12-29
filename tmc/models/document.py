@@ -237,6 +237,22 @@ class Document(models.Model):
             else:
                 document.name = self.env._("Unnamed Document")
 
+    def action_open_highlights(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Highlights"),
+            "res_model": "tmc.highlight",
+            "view_mode": "list,form",
+            # Other modules add their own views on highlights
+            "views": [
+                (self.env.ref("tmc.highlight_view_list").id, "list"),
+                (self.env.ref("tmc.highlight_view_form").id, "form"),
+            ],
+            "domain": [("document_id", "=", self.id)],
+            "context": {"default_document_id": self.id},
+        }
+
     @api.depends("highlight_ids", "highlight_ids.applicable")
     def _compute_highlights_count(self):
         for document in self:

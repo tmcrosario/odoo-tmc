@@ -50,7 +50,8 @@
                             class="oe_stat_button"
                             invisible="highlights_count == 0"
                             icon="fa-exclamation-circle"
-                            name="highlights_count_button"
+                            name="action_open_highlights"
+                            type="object"
                         >
                             <field
                                 name="highlights_count"

@@ -698,6 +698,8 @@ msgid "Highlight"
 msgstr "Resaltado"
 
 #. module: tmc
+#. odoo-python
+#: code:addons/tmc/models/document.py:0
 #: model_terms:ir.ui.view,arch_db:tmc.document_view_form
 #: model_terms:ir.ui.view,arch_db:tmc.highlight_view_list
 msgid "Highlights"
