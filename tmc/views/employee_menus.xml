@@ -5,7 +5,7 @@
         name="Personal"
         sequence="95"
         action="hr_employee_action_form"
-        groups="tmc.group_manager,tmc.group_user,tmc.group_read_only"
+        groups="tmc.group_personal"
     />
     <menuitem
         id="menu_personal_employees"

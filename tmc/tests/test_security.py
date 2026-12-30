@@ -112,3 +112,12 @@ class TestTmcSecurity(common.TransactionCase):
         self.assertEqual(
             rights("tmc.hr.employee", "group_personal"), [False, False, False]
         )
+
+    def test_personal_menu_only_for_personal(self):
+        menu = self.env.ref("tmc.menu_main_personal")
+        for group, visible in (("group_manager", False), ("group_personal", True)):
+            user = common.new_test_user(
+                self.env, login=f"tmc_menu_{group}", groups=f"tmc.{group}"
+            )
+            ids = self.env["ir.ui.menu"].with_user(user)._visible_menu_ids()
+            self.assertEqual(menu.id in ids, visible, group)
