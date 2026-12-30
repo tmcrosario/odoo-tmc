@@ -42,14 +42,10 @@ class TestTmcSecurity(common.TransactionCase):
             "el orden debe salir del rank (cadena real), no de sequence/id",
         )
 
-    # Personal y Hidden Elements son MODIFICADORES, no roles: no deben entrar al
-    # privilegio (el select excluyente los volvería incompatibles con User/Manager).
+    # Personal es un MODIFICADOR, no un rol: no debe entrar al privilegio
+    # (el select excluyente lo volvería incompatible con User/Manager).
     def test_modifier_groups_have_no_privilege(self):
-        for xmlid in ("tmc.group_personal", "tmc.group_hidden_elements"):
-            self.assertFalse(
-                self.env.ref(xmlid).privilege_id,
-                f"{xmlid} es un modificador, no debe tener privilege_id",
-            )
+        self.assertFalse(self.env.ref("tmc.group_personal").privilege_id)
 
     def test_bank_fields_restricted_to_personal_and_manager(self):
         employee = self.env["tmc.hr.employee"].create(

@@ -657,11 +657,6 @@ msgid "Hacienda y Economía"
 msgstr "Hacienda y Economía"
 
 #. module: tmc
-#: model:res.groups,name:tmc.group_hidden_elements
-msgid "Hidden Elements"
-msgstr "Elementos Ocultos"
-
-#. module: tmc
 #. odoo-python
 #: code:addons/tmc/models/highlight.py:0
 #: model:ir.model.fields.selection,name:tmc.selection__tmc_document__highest_highlight__high

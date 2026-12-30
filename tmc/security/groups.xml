@@ -41,10 +41,6 @@
         <field name="implied_ids" eval="[(4, ref('group_personal'))]" />
     </record>
 
-    <record id="group_hidden_elements" model="res.groups">
-        <field name="name">Hidden Elements</field>
-    </record>
-
     <!-- Baseline: every internal user gets read-only on GD -->
     <function model="res.groups" name="write">
         <value model="res.groups" eval="[ref('base.group_user')]" />
