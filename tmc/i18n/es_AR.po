@@ -569,6 +569,7 @@ msgstr "Título"
 
 #. module: tmc
 #: model:ir.actions.act_window,name:tmc.hr_employee_action_form
+#: model:ir.ui.menu,name:tmc.menu_personal_employees
 msgid "Employees"
 msgstr "Empleados"
 
@@ -1118,7 +1119,6 @@ msgid "Obras Públicas"
 msgstr "Obras Públicas"
 
 #. module: tmc
-#: model:ir.actions.act_window,name:tmc.hr_office_action_form
 #: model:ir.model,name:tmc.model_tmc_hr_office
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee__office_id
 #: model:ir.model.fields,field_description:tmc.field_tmc_hr_employee_job__office_id
@@ -1642,3 +1642,9 @@ msgstr "Nombre de la dependencia superior"
 #: model:res.groups,name:tmc.group_personal_manager
 msgid "Personnel Manager"
 msgstr "Responsable de Personal"
+
+#. module: tmc
+#: model:ir.actions.act_window,name:tmc.hr_office_action_form
+#: model:ir.ui.menu,name:tmc.menu_personal_offices
+msgid "Offices"
+msgstr "Oficinas"

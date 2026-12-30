@@ -7,4 +7,11 @@
         action="hr_employee_action_form"
         groups="tmc.group_manager,tmc.group_user,tmc.group_read_only"
     />
+    <menuitem
+        id="menu_personal_employees"
+        name="Employees"
+        parent="menu_main_personal"
+        sequence="1"
+        action="hr_employee_action_form"
+    />
 </odoo>
