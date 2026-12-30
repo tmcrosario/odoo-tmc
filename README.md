@@ -9,7 +9,7 @@ Sistema de gestión documental del Tribunal Municipal de Cuentas de Rosario.
 
 | Módulo        | Versión    | Descripción                          |
 | ------------- | ---------- | ------------------------------------ |
-| [`tmc`](tmc/) | 19.0.1.1.0 | Modelos y funcionalidad base del TMC |
+| [`tmc`](tmc/) | 19.0.1.7.0 | Modelos y funcionalidad base del TMC |
 
 ## Funcionalidades
 
